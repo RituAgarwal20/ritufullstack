@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    textarea { overflow: hidden; resize: none; }
+    .small-input-group {font-size: 8px;}
+   #jobForm,
+  #jobForm input,
+  #jobForm select,
+  #jobForm input,
+  #jobForm textarea {
+    font-size: 13px;  /* Set input box font size */
+  }
+  </style>
+</head>
+<body>
+  <div class="container my-4">
+    <div class="card mx-auto w-100" style="max-width: 960px;">
+      <div class="card-body">
+        <form id="jobForm" novalidate>
+          <h4 class="text-center bg-secondary bg-gradient mb-0">Job Application Form</h4>
+
+          <div class="bg-secondary bg-gradient bg-opacity-50 text-white p-1 mb-0">Official Details</div>
+
+          <div class="input-group mb-0">
+            <span class="input-group-text">Position Applied For</span>
+            <input type="text" class="form-control" name="position" required>
+             <div class="invalid-feedback">Position is required.</div>
+
+            <span class="input-group-text">Source of Resume</span>
+            <input type="text" class="form-control" name="source" required>
+             <div class="invalid-feedback">Source is required.</div>
+          </div>
+
+          <div class="mb-1 d-flex align-items-center">
+          <label class="form-label me-3 mb-0" style="white-space: nowrap;">Do you know anyone in the company?</label>
+  
+          <div class="form-check form-check-inline mb-0">
+          <input class="form-check-input" type="radio" name="refKnown" value="Yes" required>
+          <label class="form-check-label">Yes</label>
+        </div>
+
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="refKnown" value="No">
+    <label class="form-check-label">No</label>
+  </div>
+</div>
+
+          <div class="mb-1">
+            <label class="form-label">If Yes, Name & Relationship</label>
+            <input type="text" class="form-control" name="refName">
+          </div>
+
+          <div class="bg-secondary text-white p-1 mb-1"><b>Personal Details</b></div>
+
+          <div class="row g-2 mb-1">
+            <div class="col-md-6">
+               <label class="form-label">Name</label>
+             <input type="text" class="form-control" name="name" required>
+            <div class="invalid-feedback">Name is required.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" name="dob" required>
+               <div class="invalid-feedback">Date of birth is required.</div>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-1">
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-control" name="phone" required pattern="[0-9]{10}">
+               <div class="invalid-feedback">Phone No. is required.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Nationality</label>
+              <input type="text" class="form-control" name="nationality" required>
+               <div class="invalid-feedback">Nationality is required.</div>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-1">
+            <div class="col-md-6">
+              <label class="form-label">Marital Status</label>
+              <select class="form-select" name="marital"required>
+                <option value="">Select</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select class="form-select" name="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          
+            <div class="row g-2 mb-1">
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="text" class="form-control" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Aadhaar</label>
+              <input type="text" class="form-control" name="adhar" id="Aadhaar"required pattern="^[0-9]{12}$" 
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+               <div class="invalid-feedback">Adhar is required.</div>
+            </div>
+          </div>
+
+          <div class="mb-1">
+            <label class="form-label">Present Address</label>
+            <input type="text" class="form-control" name="address" required>
+             <div class="invalid-feedback">Please enter proper address.</div>
+          </div>
+
+          <div class="mb-1">
+            <label class="form-label">Permanent Address</label>
+            <textarea class="form-control" name="paddress" rows="1" required oninput="autoGrow(this)"></textarea>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="bg-secondary text-white p-1 mb-0">Family Details (Parents/In-Laws/Spouse/Children)</div>
+
+          <div class="table-responsive mb-0 ">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th style="width: 25%;">Name</th>
+                  <th>Relationship</th>
+                  <th>Profession</th>
+                  <th style="width: 10%;">Age</th>
+                  <th>Contact No.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="text" class="form-control" name="fam_name1"required></td>
+                  <td><input type="text" class="form-control" name="fam_rel1"required></td>
+                  <td><input type="text" class="form-control" name="fam_prof1"required></td>
+                  <td><input type="number" class="form-control" name="fam_age1"required></td>
+                  <td><input type="text" class="form-control" name="fam_contact1"required></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" name="fam_name2"required></td>
+                  <td><input type="text" class="form-control" name="fam_rel2"required></td>
+                  <td><input type="text" class="form-control" name="fam_prof2"required></td>
+                  <td><input type="number" class="form-control" name="fam_age2"required></td>
+                  <td><input type="text" class="form-control" name="fam_contact2"required></td>
+                </tr>
+                 <tr>
+                  <td><input type="text" class="form-control" name="fam_name3"></td>
+                  <td><input type="text" class="form-control" name="fam_rel3"></td>
+                  <td><input type="text" class="form-control" name="fam_prof3"></td>
+                  <td><input type="number" class="form-control" name="fam_age3"></td>
+                  <td><input type="text" class="form-control" name="fam_contact3"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" name="fam_name4"></td>
+                  <td><input type="text" class="form-control" name="fam_rel4"></td>
+                  <td><input type="text" class="form-control" name="fam_prof4"></td>
+                  <td><input type="number" class="form-control" name="fam_age4"></td>
+                  <td><input type="text" class="form-control" name="fam_contact4"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" name="fam_name5"></td>
+                  <td><input type="text" class="form-control" name="fam_rel5"></td>
+                  <td><input type="text" class="form-control" name="fam_prof5"></td>
+                  <td><input type="number" class="form-control" name="fam_age5"></td>
+                  <td><input type="text" class="form-control" name="fam_contact5"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-secondary text-white p-2 mb-0">Educational Qualifications Details:</div>
+           <div class="table-responsive mb-0">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th style="width: 10%;">Types of Course</th>
+                  <th style="width: 10%;">Year of Passing</th>
+                  <th style="width: 10%;">%Obtained</th>
+                  <th style="width: 15%;">Divison</th>
+                  <th>Name of College/Uni.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope ="row">Master Degree</th>
+                  <td><input type="text" class="form-control" name="mast_year1"></td>
+                  <td><input type="text" class="form-control" name="mast_per1"></td>
+                  <td><input type="text" class="form-control" name="mast_div1"></td>
+                  <td><input type="text" class="form-control"name="mast_colle1"></td>
+                 
+                </tr>
+                <tr>
+                  <th scope ="row">Graduation</th>
+                  <td><input type="text" class="form-control" name="grad_year1"required></td>
+                  <td><input type="text" class="form-control" name="grad_per1"required></td>
+                  <td><input type="text" class="form-control" name="grad_div1"required></td>
+                  <td><input type="text" class="form-control"name="grad_colle1"required></td>
+                </tr>
+                 <tr>
+                  <th scope ="row">10+2</th>
+                  <td><input type="text" class="form-control" name="edu12_year1"required></td>
+                  <td><input type="text" class="form-control" name="edu12_per1"required></td>
+                  <td><input type="text" class="form-control" name="edu12_div1"required></td>
+                  <td><input type="text" class="form-control"name="edu12_colle1"required></td>
+                </tr>
+                <tr>
+                  <th scope ="row">10</th>
+                  <td><input type="text" class="form-control" name="edu10_year1"required></td>
+                  <td><input type="text" class="form-control" name="edu10_per1"required></td>
+                  <td><input type="text" class="form-control" name="edu10_div1"required></td>
+                  <td><input type="text" class="form-control"name="edu10_colle1"required></td>
+                </tr>
+                <tr>
+                  <th scope ="row">Others</th>
+                  <td><input type="text" class="form-control" name="edu_year1"></td>
+                  <td><input type="text" class="form-control" name="edu_per1"></td>
+                  <td><input type="text" class="form-control" name="edu_div1"></td>
+                  <td><input type="text" class="form-control"name="edu_colle1"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-secondary text-white p-1 mb-0">Professional Details(Chronological order with current work details to be mentioned first)</div>
+             
+           <div class="table-responsive mb-0">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th style="width: 20%;">Name of the Company</th>
+                  <th>Location of Working</th>
+                  <th>Current/ Last Designation</th>
+                  <th style="width: 11%;">Monthly Net(INR)</th>
+                  <th style="width: 11%;">Annual CTC(INR)</th>
+                  <th>Period (From & To)</th>
+                  <th>Reason For Leaving</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="text" class="form-control" name="pro_cname1"required></td>
+                  <td><input type="text" class="form-control" name="pro_loc1"required></td>
+                  <td><input type="text" class="form-control" name="pro_des1"required></td>
+                  <td><input type="number" class="form-control"name="pro_mon1"required></td>
+                  <td><input type="number" class="form-control" name="pro_ctc1"required></td>
+                  <td><input type="text" class="form-control" name="pro_per1"required></td>
+                  <td><input type="text" class="form-control" name="pro_reas1"required></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" name="pro_cname2"required></td>
+                  <td><input type="text" class="form-control" name="pro_loc2"required></td>
+                  <td><input type="text" class="form-control" name="pro_des2"required></td>
+                  <td><input type="number" class="form-control"name="pro_mon2"required></td>
+                  <td><input type="number" class="form-control" name="pro_ctc2"required></td>
+                  <td><input type="text" class="form-control" name="pro_per2"required></td>
+                  <td><input type="text" class="form-control" name="pro_reas2"required></td>
+                </tr>
+                 <tr>
+                  <td><input type="text" class="form-control" name="pro_cname3"></td>
+                  <td><input type="text" class="form-control" name="pro_loc3"></td>
+                  <td><input type="text" class="form-control" name="pro_des3"></td>
+                  <td><input type="number" class="form-control"name="pro_mon3"></td>
+                  <td><input type="number" class="form-control" name="pro_ctc3"></td>
+                  <td><input type="text" class="form-control" name="pro_per3"></td>
+                  <td><input type="text" class="form-control" name="pro_reas3"></td>
+                </tr>
+                <tr>
+                  <td><input type="text" class="form-control" name="pro_cname4"></td>
+                  <td><input type="text" class="form-control" name="pro_loc4"></td>
+                  <td><input type="text" class="form-control" name="pro_des4"></td>
+                  <td><input type="number" class="form-control"name="pro_mon4"></td>
+                  <td><input type="number" class="form-control" name="pro_ctc4"></td>
+                  <td><input type="text" class="form-control" name="pro_per4"></td>
+                  <td><input type="text " class="form-control" name="pro_reas4"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="bg-secondary text-white p-1 mb-1"><b>Additional questions relating to Job:</b></div>
+            <div class="input-group mb-0">
+            <span class="input-group-text">Are you handling a team, if yes mention the size</span>
+            <input type="text" class="form-control" name="change">
+             </div> 
+
+            <div class="mb-1 border ">
+            <label class="form-label ms-3">If more than 4 job changes,how many more companies worked? Reason for change:</label><br>
+            <div class="input-group mb-0">
+            <span class="input-group-text">If yes,please mention the reason:</span>
+            <input type="text" class="form-control" name="teamsize">
+            
+          </div>
+          </div>
+          <div class="input-group mb-1" style="font-size: 8px;">
+            <span class="input-group-text">Expected Annual CTC</span>
+            <input type="number" class="form-control" name="ctc" required>
+             <div class="invalid-feedback">Expected CTC is required.</div>
+
+            <span class="input-group-text">Notice period:</span>
+            <input type="text" class="form-control" name="notice" required>
+             <div class="invalid-feedback">Notice period is required.</div>
+          </div>
+          <div class="mb-3 border">
+           <div class="mb-1  d-flex align-items-center">
+  <label class="form-label ms-2 me-3 mb-0" style="white-space: nowrap;">Do you have all documents relating to Employment along bank credit ststements:?</label>
+  
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="docu" value="Yes" required>
+    <label class="form-check-label">Yes</label>
+  </div>
+
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="docu" value="No">
+    <label class="form-check-label">No</label>
+  </div>
+</div>
+          
+             <div class="row g-2 mb-1 border-1">
+           <div class="mb-1 d-flex align-items-center">
+  <label class="form-label ms-2 me-3 mb-0" style="white-space: nowrap;">Would you require leaves during the Probation period:</label>
+  
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="leave" value="Yes" required>
+    <label class="form-check-label">Yes</label>
+  </div>
+
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="leave" value="No">
+    <label class="form-check-label">No</label>
+  </div>
+</div>
+            <div class="mb-1 d-flex align-items-center">
+  <label class="form-label ms-2 me-3 mb-0" style="white-space: nowrap;">Are you open to travel</label>
+  
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="travel" value="Yes">
+    <label class="form-check-label">Yes</label>
+  </div>
+
+  <div class="form-check form-check-inline mb-0">
+    <input class="form-check-input" type="radio" name="travel" value="No">
+    <label class="form-check-label">No</label>
+  </div>
+</div>
+          </div>
+ </div> 
+           <div class="row g-2 mb-1 border">
+              <div class="ms-2 mb-1 d-flex align-items-center">
+              <label class="form-label me-3 mb-0" style="white-space: nowrap;">Have you worked previously with our Company?</label>
+              
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="work" value="Yes">
+                <label class="form-check-label">Yes</label>
+              </div>
+
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="work" value="No">
+                <label class="form-check-label">No</label>
+              </div>
+            </div>
+            <div class="input-group mb-0" style="font-size: 8px;">
+            <span class="input-group-text">Location of working</span>
+            <input type="text" class="form-control" name="loca">
+            <span class="input-group-text">Period:</span>
+            <input type="text" class="form-control" name="period">
+             <span class="input-group-text">Type of Job:</span>
+            <input type="text" class="form-control" name="job">
+          </div> 
+          <div class="input-group mb-1">
+            <span class="input-group-text">Reason for leaving:</span>
+            <input type="text" class="form-control" name="teamsize">
+            
+          </div>
+           </div> 
+            <div class="mb-2 border">
+            <label class="form-label ms-1">Any major achievents in Professional & Academic Career?</label>
+            <textarea class="form-control" name="achiev" rows="1"oninput="autoGrow(this)"></textarea>
+           <label class="form-label ms-1">Any other details,if important to be furnished?</label>
+            <textarea class="form-control" name="fur" rows="1"oninput="autoGrow(this)"></textarea>    
+            <label class="form-label ms-2">Are you part of any legal proceedings or have ever been convicted for any criminal offence?</label>
+            <textarea class="form-control" name="legal" rows="1"oninput="autoGrow(this)"></textarea>
+          </div>
+
+          <div class="input-group mb-3" style="font-size: 8px;">
+            <span class="input-group-text">Professional Ref 1:</span>
+            <input type="text" class="form-control" name="ref1"required>
+             
+            <span class="input-group-text">Professional Ref 2:</span>
+            <input type="text" class="form-control" name="ref2">
+             </div>
+
+
+<div class="row g-2 mb-2 border">
+              <div class="ms-1 mb-1 d-flex align-items-center">
+              <label class="form-label me-3 mb-0" style="white-space: nowrap;">Do you have any medical issue,chronic in nature/transmissble disease/Surgery/accident?</label>
+              
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="medic" value="Yes">
+                <label class="form-check-label">Yes</label>
+              </div>
+
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="medic" value="No">
+                <label class="form-check-label">No</label>
+              </div>
+            </div>
+            <div class="input-group mb-0" style="font-size: 8px;">
+            <span class="input-group-text">If yes, Please mention:-</span>
+            <textarea class="form-control" name="medical" rows="1"oninput="autoGrow(this)"></textarea>
+           
+          </div> 
+          </div> 
+
+    <div class="row g-2 mb-4 border">
+              <div class="ms-1 mb-1 d-flex align-items-center">
+              <label class="form-label me-3 mb-0" style="white-space: nowrap;">Does any of your family member have any major disease & how much commitment does it require from your end?</label>
+              
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="medicfam" value="Yes">
+                <label class="form-check-label">Yes</label>
+              </div>
+
+              <div class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="radio" name="medicfam" value="No">
+                <label class="form-check-label">No</label>
+              </div>
+            </div>
+            <div class="input-group mb-0" style="font-size: 8px;">
+            <span class="input-group-text">If yes, Please specify nature of disease :-</span>
+            <textarea class="form-control" name="medicalfamily" rows="1"oninput="autoGrow(this)"></textarea>
+           
+          </div> 
+          
+           </div>       
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-success px-5">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Auto-resize textareas
+  function autoGrow(textarea) {
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  }
+
+  const form = document.getElementById("jobForm");
+ // const messageContainer = document.createElement('div');
+  //form.before(messageContainer); // insert message above form
+
+  // Show Bootstrap-style message
+  function showMessage(message, type = 'success') {
+  const toastEl = document.getElementById("toastMessage");
+  const toastBody = toastEl.querySelector(".toast-body");
+
+  toastBody.textContent = message;
+  toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+
+  const bsToast = new bootstrap.Toast(toastEl);
+  bsToast.show();
+}
+
+  // Real-time field validation
+  form.addEventListener("input", function (event) {
+    const el = event.target;
+    if ((el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA") && el.willValidate) {
+      el.classList.toggle("is-invalid", !el.checkValidity());
+    }
+  });
+
+  // On form submit
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let isValid = true;
+    const fields = form.querySelectorAll("input, select, textarea");
+
+    fields.forEach(field => {
+      if (!field.checkValidity()) {
+        field.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        field.classList.remove("is-invalid");
+      }
+    });
+
+    if (!isValid) {
+      showMessage("Please fill out all required fields correctly.", "danger");
+      return;
+    }
+
+    // Submit to Google Apps Script
+    const formData = new FormData(form);
+    fetch("https://script.google.com/macros/s/AKfycbz9EFCyfHVVI5_ZQdhHMRF6VJZsGIoE-oCGZYNjExbo3lYgx_RGoMCwVGDw6gxwTJ9U/exec", {
+      method: "POST",
+      body: formData
+    })
+    .then(response => response.text())
+    .then(result => {
+      const adharInput = form.querySelector("[name='adhar']");
+
+      if (result.trim().toUpperCase() === "DUPLICATE") {
+        showMessage("This Aadhar number has already been submitted.", "danger");
+        if (adharInput) {
+          adharInput.classList.add("is-invalid");
+          adharInput.focus();
+        }
+      } else if (result.trim().toUpperCase() === "SUCCESS") {
+        showMessage("Form submitted successfully!", "success");
+        form.reset();
+        fields.forEach(field => field.classList.remove("is-invalid"));
+      } else {
+        showMessage("Unexpected response from server: " + result, "warning");
+      }
+    })
+    .catch(error => {
+      console.error(error);
+      showMessage("Form submission failed. Please try again.", "danger");
+    });
+  });
+</script>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+  <div id="toastMessage" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">Message here</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>        
+</html>
